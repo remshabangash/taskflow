@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow — Task Manager</title>
+  <meta name="description" content="TaskFlow is a simple, fast task manager with priorities, due dates and local storage.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="_shared/assistant.css">
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="logo" href="#"><i class="fa-solid fa-list-check logo-i"></i>Task<span class="accent">Flow</span></a>
+      <button class="clear-btn" id="clearDone" title="Clear completed"><i class="fa-solid fa-broom"></i> Clear done</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill"><i class="fa-solid fa-bolt"></i> Get things done</span>
+      <h1>Plan your day, <span class="grad">flow</span> through it</h1>
+      <p>Add tasks, set priorities and dates, and watch your progress bar fill up.</p>
+    </section>
+
+    <section class="board">
+      <div class="add-card">
+        <form id="addForm">
+          <input id="tTitle" type="text" placeholder="What needs to be done?" required maxlength="80" autocomplete="off">
+          <input id="tDate" type="date">
+          <select id="tPriority" title="Priority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+          <button type="submit" class="add-btn"><i class="fa-solid fa-plus"></i> Add</button>
+        </form>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span class="stat-num" id="sAll">0</span><span class="stat-lab">Total</span></div>
+        <div class="stat"><span class="stat-num" id="sActive">0</span><span class="stat-lab">Active</span></div>
+        <div class="stat"><span class="stat-num" id="sDone">0</span><span class="stat-lab">Done</span></div>
+        <div class="stat"><span class="stat-num" id="sPct">0%</span><span class="stat-lab">Complete</span></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filters" id="filters">
+          <button class="f-btn active" data-f="all">All</button>
+          <button class="f-btn" data-f="active">Active</button>
+          <button class="f-btn" data-f="done">Done</button>
+        </div>
+        <div class="search"><i class="fa-solid fa-magnifying-glass"></i><input id="searchInput" type="text" placeholder="Search tasks..."></div>
+      </div>
+
+      <div class="task-list" id="taskList"></div>
+      <p id="emptyMsg" class="empty" hidden>No tasks here yet. Add one above!</p>
+    </section>
+  </main>
+
+    <footer class="footer">
+    <div class="wrap footer-grid">
+      <div class="f-brand">
+        <h3><i class="fa-solid fa-list-check"></i>Task<span class="accent">Flow</span></h3>
+        <p>Plan your day, flow through it — every task counts.</p>
+        <div class="f-social">
+          <a href="https://github.com/remshabangash" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.linkedin.com/in/remsha-bangash/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a href="mailto:bangashremsha0@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="f-col">
+        <h4>Explore</h4>
+        <a href="#taskList">Tasks</a>
+      <a href="#addForm">Add Task</a>
+      <a href="#sAll">Stats</a>
+      </div>
+      <div class="f-col">
+        <h4>About</h4>
+        <a href="https://remshabangash.github.io" target="_blank" rel="noopener">Portfolio</a>
+        <a href="https://github.com/remshabangash" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:bangashremsha0@gmail.com">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="wrap">
+        <span>&copy; 2026 Remsha Bangash</span>
+        <span><a href="https://www.linkedin.com/in/remsha-bangash/" target="_blank" rel="noopener" class="f-link">LinkedIn</a> &middot; <a href="https://github.com/remshabangash" target="_blank" rel="noopener" class="f-link">GitHub</a> &middot; <a href="mailto:bangashremsha0@gmail.com" class="f-link">Email</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    window.ASSISTANT_CONFIG = {
+      name: 'Flow',
+      avatar: 'F',
+      accent: '#0ea5e9',
+      accent2: '#22c55e',
+      dark: true,
+      greeting: 'Hi, I\u2019m Flow! I help you plan. Ask me how to use priorities, due dates, or the progress bar.',
+      fallback: 'I can explain priorities, due dates, filters and the progress bar. Try \u201cwhat is a priority?\u201d, \u201cset a due date\u201d or \u201chow does the progress bar work?\u201d',
+      chips: ['What is a priority?', 'Set a due date', 'How does the progress bar work?'],
+      knowledge: [
+        { regex: /^(hi|hello|hey)\b/, reply: 'Hello! Ready to plan your day? \u2705 Tell me a task and I\u2019ll point you to the right tools.' },
+        { regex: /^(thank|thanks)\b/, reply: 'Happy flowing! You\u2019ve got this.' },
+        { keys: ['priority', 'important', 'urgent'], reply: 'Priorities: High = do first (red), Medium = normal (amber), Low = whenever (green). Pick one from the dropdown when adding a task.' },
+        { keys: ['due date', 'date', 'deadline', 'when'], reply: 'Use the date field when adding a task. Tasks due soon get a gentle highlight so nothing slips by.' },
+        { keys: ['progress', 'bar', 'percent', 'stat'], reply: 'The stats row shows Total, Active, Done and a Complete %. Finish tasks and the percentage climbs — your flow chart of success!' },
+        { keys: ['filter', 'active', 'done', 'completed'], reply: 'Use All / Active / Done above the list to focus. The search box finds tasks by title too.' },
+        { keys: ['edit', 'change', 'update'], reply: 'Tap the pencil on a task to edit its title inline. Tap the circle to toggle complete and the trash to delete.' },
+        { keys: ['delete', 'remove', 'clear'], reply: 'The trash icon deletes one task. The \u201cClear done\u201d button in the top bar removes all completed tasks at once.' },
+        { keys: ['save', 'store', 'local', 'remember'], reply: 'Everything is saved in your browser via localStorage — close the tab and your tasks are still here.' },
+        { keys: ['who made', 'about', 'project'], reply: 'TaskFlow was built by Remsha Bangash with vanilla HTML, CSS and JavaScript.' }
+      ]
+    };
+  </script>
+  <script src="_shared/assistant.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
